@@ -1,0 +1,80 @@
+This project simulates a small-scale IoT system connecting multiple devices to a central collector using HTTP/REST and MQTT.
+It is designed to: run N devices (configurable), measure latency, store readings, compare protocols, and produce visualizations for time-series and load experiments.
+
+Setup instructions (Mac OS with Homebrew)
+1. Install dependencies:
+   pip install -r requirements.txt
+2. Start the MQTT broker:
+    brew services start mosquitto (or manually start the broker with mosquitto -d)
+3. Run the simulation:
+    python3 run_simulation.py 
+4. Visualize the data:
+    python3 visualize.py 
+
+** Note: better to run the simulation in a virtual environment to avoid conflicts with other projects.
+    python3 -m venv venv
+    source venv/bin/activate
+    pip install -r requirements.txt
+    python run_simulation.py
+    python visualize.py 
+
+
+System architecture overview
+┌─────────────────┐
+│ run_simulation  │  ← Main orchestrator
+└────────┬────────┘         
+         │         
+         ├───► Start Collectors (subprocesses)         
+         │     ├───► HTTPCollector (Flask server)         
+         │     └───► MQTTCollector (MQTT subscriber)         
+         │         
+         ├───► Create Devices (threads)         
+         │     ├───► HTTPDevice → POST to /ingest         
+         │     └───► MQTTDevice → Publish to topic         
+         │         
+         └───► Generate Summary & Visualizations
+Data flow:
+A number of devices are created, half of them are HTTP devices and half of them are MQTT devices.
+Devices read dataset → Each device reads a different dataset file, from batch1 to batch10
+Devices send data → HTTP POST or MQTT publish
+Collectors receive data → calculate latency
+Collectors save data → CSV file (thread-safe)
+Visualization analyzes → generates plots and insights
+This simulates an IoT system comparing HTTP and MQTT protocols, measuring latency and generating insights.
+
+============================================================
+KEY INSIGHTS for a random run of the simulation with 10 devices, 5 HTTP and 5 MQTT, 3.0 second message interval, and 40 second duration.
+============================================================
+
+🔍 Protocol Comparison:
+   MQTT is 83.9% faster than HTTP on average
+   HTTP avg latency: 3.97 ms
+   MQTT avg latency: 0.64 ms
+
+📨 Message Distribution:
+   HTTP: 435 messages (75.7%)
+   MQTT: 140 messages (24.3%)
+
+⏱️  Latency Statistics (ms):
+   HTTP:
+      Mean: 3.97 | Median: 3.03 | Std: 3.52
+      Min: 0.96 | Max: 44.39 | P95: 8.09
+   MQTT:
+      Mean: 0.64 | Median: 0.55 | Std: 0.38
+      Min: 0.14 | Max: 2.29 | P95: 1.26
+
+📊 Latency Variability (Coefficient of Variation):
+   HTTP: 88.7% (lower is more consistent)
+   MQTT: 58.8% (lower is more consistent)
+
+============================================================
+Summary of the simulation
+============================================================
+  HTTP is way slower than MQTT and as system load increases, the latency of HTTP devices increases significantly.
+  MQTT seems to be more consistent
+
+
+  
+
+
+

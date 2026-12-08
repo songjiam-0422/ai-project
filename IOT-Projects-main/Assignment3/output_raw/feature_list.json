@@ -1,0 +1,69 @@
+{
+  "features": [
+    "feature_frame_len",
+    "feature_tcp_flags",
+    "feature_tcp_time_delta",
+    "feature_src_port",
+    "feature_dst_port",
+    "feature_mqtt_conack_flags",
+    "feature_mqtt_conflag_cleansess",
+    "feature_mqtt_conflags",
+    "feature_mqtt_dupflag",
+    "feature_mqtt_hdrflags",
+    "feature_mqtt_kalive",
+    "feature_mqtt_msg",
+    "feature_mqtt_qos",
+    "feature_mqtt_msgtype",
+    "feature_mqtt_topic_hash",
+    "feature_mqtt_payload_len",
+    "feature_mqtt_retain",
+    "feature_mqtt_client_id",
+    "feature_iat",
+    "feature_msg_rate_1s",
+    "feature_msg_rate_10s",
+    "feature_msg_rate_60s",
+    "feature_payload_mean_10",
+    "feature_payload_std_10",
+    "feature_payload_mean_60",
+    "feature_payload_std_60"
+  ],
+  "summary": {
+    "packet_level": [
+      "feature_frame_len",
+      "feature_tcp_flags",
+      "feature_src_port",
+      "feature_dst_port",
+      "feature_mqtt_conack_flags",
+      "feature_mqtt_conflag_cleansess",
+      "feature_mqtt_conflags",
+      "feature_mqtt_dupflag",
+      "feature_mqtt_hdrflags"
+    ],
+    "mqtt_level": [
+      "feature_mqtt_conack_flags",
+      "feature_mqtt_conflag_cleansess",
+      "feature_mqtt_conflags",
+      "feature_mqtt_dupflag",
+      "feature_mqtt_hdrflags",
+      "feature_mqtt_kalive",
+      "feature_mqtt_msg",
+      "feature_mqtt_qos",
+      "feature_mqtt_msgtype",
+      "feature_mqtt_topic_hash",
+      "feature_mqtt_payload_len",
+      "feature_mqtt_retain",
+      "feature_mqtt_client_id"
+    ],
+    "temporal": [
+      "feature_iat",
+      "feature_msg_rate_1s",
+      "feature_msg_rate_10s",
+      "feature_msg_rate_60s",
+      "feature_payload_mean_10",
+      "feature_payload_std_10",
+      "feature_payload_mean_60",
+      "feature_payload_std_60"
+    ],
+    "total": 26
+  }
+}

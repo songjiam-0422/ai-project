@@ -1,0 +1,28 @@
+{
+    "simulation": {
+        "dataset_folder": "Dataset",
+        "message_interval": 2.0,
+        "duration": 30,
+        "mqtt_fraction": 0.5,
+        "csv": "iot_data.csv",
+        "summary_csv": "summary.csv"
+    },
+    "collectors": {
+        "http": {
+            "port": 8080,
+            "host": "0.0.0.0"
+        },
+        "mqtt": {
+            "broker": "localhost",
+            "port": 1883
+        }
+    },
+    "visualization": {
+        "csv": "iot_data.csv",
+        "output": "plots.png"
+    },
+    "devices": {
+        "sensor_type": "temperature",
+        "http_endpoint": "http://localhost:8080/ingest"
+    }
+}

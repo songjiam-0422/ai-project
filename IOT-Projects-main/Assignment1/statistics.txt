@@ -1,0 +1,26 @@
+IoT Data Analysis Report
+Generated: 2025-11-05 21:43:55
+================================================================================
+
+Total Messages: 575
+Unique Devices: 15
+Protocols: HTTP, MQTT
+
+Protocol Statistics:
+----------------------------------------
+
+HTTP:
+  Messages: 435
+  Avg Latency: 3.97 ms
+  Median Latency: 3.03 ms
+  Std Dev Latency: 3.52 ms
+  Min Latency: 0.96 ms
+  Max Latency: 44.39 ms
+
+MQTT:
+  Messages: 140
+  Avg Latency: 0.64 ms
+  Median Latency: 0.55 ms
+  Std Dev Latency: 0.38 ms
+  Min Latency: 0.14 ms
+  Max Latency: 2.29 ms
